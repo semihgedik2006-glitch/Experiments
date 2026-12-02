@@ -1,7 +1,12 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { syncSlotsForAllTemplates } from "@/lib/slot-templates";
 import { tageslistenVerschicken } from "@/lib/tagesliste";
 import { sendTageslisteEmail } from "@/lib/email";
+import { revalidatePath } from "next/cache";
+import { seitenAufwaermen } from "@/lib/aufwaermen";
+import { siteConfig } from "@/lib/site-config";
+
+export const maxDuration = 300;
 
 // Called daily by Vercel Cron (see vercel.json) to keep the rolling
 // window of auto-generated availability slots topped up for every
@@ -26,5 +31,24 @@ export async function GET(request: NextRequest) {
   const tagesliste = await tageslistenVerschicken(sendTageslisteEmail).catch((error) => ({
     fehler: error instanceof Error ? error.message : String(error),
   }));
-  return NextResponse.json({ ok: true, ...result, tagesliste });
+  // Einmal am Tag alle Seiten erneuern, in einem Rutsch (siehe
+  // app/layout.tsx und @/lib/aufwaermen). Nur im Betrieb: Eine Vorschau
+  // soll nicht die echte Seite aufrufen.
+  //
+  // Das Aufrufen läuft NACH der Antwort. revalidatePath wirkt erst, wenn
+  // dieser Aufruf fertig ist - am 26.11.2026 liefen die Abrufe noch davor
+  // und trafen die alten Fassungen, erneuert wurde nichts.
+  let seiten = "übersprungen";
+  if (process.env.VERCEL_ENV === "production") {
+    revalidatePath("/", "layout");
+    seiten = "werden nach der Antwort aufgerufen";
+    after(async () => {
+      await new Promise((fertig) => setTimeout(fertig, 3000));
+      const ergebnis = await seitenAufwaermen(siteConfig.url).catch((error) => ({
+        fehler: error instanceof Error ? error.message : String(error),
+      }));
+      console.log("Seiten aufgewärmt:", JSON.stringify(ergebnis));
+    });
+  }
+  return NextResponse.json({ ok: true, ...result, tagesliste, seiten });
 }

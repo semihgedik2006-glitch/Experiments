@@ -62,6 +62,8 @@ async function verschicken(
     to: string;
     subject: string;
     text: string;
+    /** Gestaltete Fassung neben dem Text - bisher nur die Tagesliste (Knöpfe). */
+    html?: string;
     /** Die Termindatei kommt als Buffer - so verlangt es der Anbieter. */
     attachments?: { filename: string; content: Buffer; contentType?: string }[];
     /**
@@ -148,6 +150,27 @@ async function verschicken(
   }
   await protokoll(false, fehlerListe.join(" | "));
   return false;
+}
+
+/**
+ * Der Notweg (@/lib/notweg): eine Anfrage oder Nachricht, die sich nicht
+ * speichern ließ, mit allen Angaben an die Sammeladresse und an die
+ * Empfänger der Kopie. Liefert true, sobald eine Mail angenommen wurde.
+ */
+export async function sendNotwegEmail(
+  art: "ANFRAGE_INTERN" | "KONTAKT_INTERN",
+  mail: { betreff: string; text: string; antwortAn: string | null },
+): Promise<boolean> {
+  const empfaenger = new Map<string, string>();
+  for (const adresse of [TEAM_EMAIL, ...(await kopieEmpfaenger())]) {
+    if (adresse) empfaenger.set(adresse.toLowerCase(), adresse);
+  }
+  let angekommen = false;
+  for (const an of empfaenger.values()) {
+    const ok = await verschicken(art, { to: an, subject: mail.betreff, text: mail.text, replyTo: mail.antwortAn });
+    angekommen = angekommen || ok;
+  }
+  return angekommen;
 }
 
 /**
@@ -755,8 +778,8 @@ Dein Körperformen-Team`,
 }
 
 /** Die Tagesliste an ein Studio (@/lib/tagesliste). */
-export async function sendTageslisteEmail(an: string, betreff: string, text: string) {
-  return verschicken("TAGESLISTE", { to: an, subject: betreff, text });
+export async function sendTageslisteEmail(an: string, betreff: string, text: string, html?: string) {
+  return verschicken("TAGESLISTE", { to: an, subject: betreff, text, ...(html ? { html } : {}) });
 }
 
 /** Der Monatsbericht an das Team (@/lib/monatsbericht). */
