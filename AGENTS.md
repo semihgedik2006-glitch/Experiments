@@ -112,6 +112,13 @@ November 2026 war so das Kontingent aufgebraucht, die Formulare fielen aus.
    die Studio-Mail scheiterte).
 3. Das Studio ruft an, setzt den Stand und bestätigt den Termin im Admin.
 4. Bitte um eine Google-Bewertung: nur per Knopf bei der Anfrage.
+5. Jeden Morgen bekommt jedes Studio mit offenen Anfragen oder Terminen
+   die Tagesliste (`src/lib/tagesliste.ts`). Unter jeder offenen Anfrage
+   stehen Knöpfe für den Stand (Angerufen, Nicht erreicht, Termin
+   vereinbart, Kein Interesse). Sie führen auf `/stand/...`, dort einmal
+   „Bestätigen“. Die Links sind signiert, gelten eine Woche und nur für
+   diese Anfrage und diesen Stand (`src/lib/stand-link.ts`). Das Öffnen
+   allein trägt nichts ein, weil Postfächer Links vorab aufrufen.
 
 ## Gutscheine (Seite /gutschein bzw. /en/voucher)
 
