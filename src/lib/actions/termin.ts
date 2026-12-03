@@ -85,9 +85,6 @@ export async function terminAbsagen(
 
   revalidatePath("/admin/bookings");
   revalidatePath("/admin");
-  // Der Platz ist wieder frei - auf allen öffentlichen Seiten, nicht nur
-  // auf der Buchungsseite.
-  revalidatePath("/", "layout");
 
   return {
     ok: true,
@@ -202,9 +199,6 @@ export async function terminVerschieben(
 
   revalidatePath("/admin/bookings");
   revalidatePath("/admin/verfuegbarkeit");
-  // Der Platz ist wieder frei - auf allen öffentlichen Seiten, nicht nur
-  // auf der Buchungsseite.
-  revalidatePath("/", "layout");
 
   return {
     ok: true,

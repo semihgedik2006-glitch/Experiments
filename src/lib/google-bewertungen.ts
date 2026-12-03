@@ -65,7 +65,7 @@ export async function googleBewertungen(
           "X-Goog-Api-Key": schluessel,
           "X-Goog-FieldMask": "rating,userRatingCount,googleMapsUri,reviews",
         },
-        next: { revalidate: TAG },
+        next: { revalidate: 7 * TAG },
       },
     );
     if (!antwort.ok) {

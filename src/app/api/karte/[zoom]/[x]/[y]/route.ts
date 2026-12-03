@@ -71,9 +71,9 @@ export async function GET(
 
   const antwort = await fetch(`https://tile.openstreetmap.org/${zoom}/${x}/${y}.png`, {
     headers: { "User-Agent": KENNUNG },
-    // Kacheln ändern sich selten. Einen Tag lang genügt eine Anfrage je
-    // Kachel - das hält die Last beim Kartendienst klein.
-    next: { revalidate: 60 * 60 * 24 },
+    // Nicht im Datenspeicher von Vercel ablegen (zählt als ISR-Schreiben).
+    // Zwischengespeichert wird über Cache-Control unten im CDN.
+    cache: "no-store",
   });
 
   if (!antwort.ok) {

@@ -3,7 +3,7 @@ import { syncSlotsForAllTemplates } from "@/lib/slot-templates";
 import { tageslistenVerschicken } from "@/lib/tagesliste";
 import { sendTageslisteEmail } from "@/lib/email";
 import { revalidatePath } from "next/cache";
-import { seitenAufwaermen } from "@/lib/aufwaermen";
+import { seitenAufwaermen, seitenErneuernHeute } from "@/lib/aufwaermen";
 import { siteConfig } from "@/lib/site-config";
 
 export const maxDuration = 300;
@@ -31,15 +31,15 @@ export async function GET(request: NextRequest) {
   const tagesliste = await tageslistenVerschicken(sendTageslisteEmail).catch((error) => ({
     fehler: error instanceof Error ? error.message : String(error),
   }));
-  // Einmal am Tag alle Seiten erneuern, in einem Rutsch (siehe
-  // app/layout.tsx und @/lib/aufwaermen). Nur im Betrieb: Eine Vorschau
-  // soll nicht die echte Seite aufrufen.
+  // Montags alle Seiten erneuern, in einem Rutsch (siehe app/layout.tsx
+  // und @/lib/aufwaermen). Nur im Betrieb: Eine Vorschau soll nicht die
+  // echte Seite aufrufen.
   //
   // Das Aufrufen läuft NACH der Antwort. revalidatePath wirkt erst, wenn
   // dieser Aufruf fertig ist - am 26.11.2026 liefen die Abrufe noch davor
   // und trafen die alten Fassungen, erneuert wurde nichts.
   let seiten = "übersprungen";
-  if (process.env.VERCEL_ENV === "production") {
+  if (process.env.VERCEL_ENV === "production" && seitenErneuernHeute(new Date())) {
     revalidatePath("/", "layout");
     seiten = "werden nach der Antwort aufgerufen";
     after(async () => {
