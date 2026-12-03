@@ -22,7 +22,9 @@ export default function robots(): MetadataRoute.Robots {
       // soll ihn wenigstens kein Suchdienst einsammeln.
       // /meine-termine/... ist derselbe Fall.
       // /stand/... sind die Knöpfe aus der Tagesliste der Studios.
-      disallow: ["/admin", "/termin", "/meine-termine/", "/stand/"],
+      // /mitglied/, /umfrage/ und /gutschein/karte/ gehören ebenfalls je
+      // einer Person; /gutschein/danke trägt die Stripe-Sitzung im Link.
+      disallow: ["/admin", "/termin", "/meine-termine/", "/stand/", "/mitglied/", "/umfrage/", "/gutschein/karte/", "/gutschein/danke"],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
   };
