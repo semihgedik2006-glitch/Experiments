@@ -29,11 +29,10 @@ export const ANZAHL = 6;
 /**
  * Wie lange ein Abruf gilt.
  *
- * Eine Stunde: Häufiger anzufragen brächte nichts - so oft wird in einem
- * Studio nicht gepostet - und jede Anfrage zählt gegen ein Kontingent,
- * das Meta pro Stunde begrenzt.
+ * Ein Tag: Eine kürzere Frist hier verkürzt auch die Frist der Seite
+ * /socials, und jede Erneuerung zählt als ISR-Schreiben bei Vercel.
  */
-const GUELTIG_SEKUNDEN = 60 * 60;
+const GUELTIG_SEKUNDEN = 60 * 60 * 24;
 
 /** Wie lange ein Bild im Zwischenspeicher bleibt. Bilder ändern sich nie. */
 export const BILD_GUELTIG_SEKUNDEN = 60 * 60 * 24;

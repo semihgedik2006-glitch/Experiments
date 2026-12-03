@@ -50,11 +50,17 @@ Neon rechnet nach Laufzeit ab, und die Datenbank schläft erst nach fünf
 Minuten Ruhe ein. Alles, was regelmäßig abfragt, hält sie wach. Im
 November 2026 war so das Kontingent aufgebraucht, die Formulare fielen aus.
 
-- Öffentliche Seiten erneuern sich einmal am Tag (`revalidate` in
+- Öffentliche Seiten erneuern sich einmal in der Woche (`revalidate` in
   `src/app/layout.tsx`) und sofort bei Änderungen (`revalidatePath`).
   Keine kurzen Fristen einbauen, kein Abruf im Minutentakt von außen.
-- Der morgendliche Lauf `api/cron/generate-slots` erneuert alle Seiten in
+- Der Morgenlauf `api/cron/generate-slots` erneuert montags alle Seiten in
   einem Rutsch (`src/lib/aufwaermen.ts`).
+- **Vercel-Gratis-Tarif: 200.000 ISR-Schreibvorgänge im Monat**, bei 100 %
+  wird die Seite pausiert. Eine volle Erneuerung aller Seiten
+  (`revalidatePath("/", "layout")`) kostet rund 9.000. Diese nur dort
+  einsetzen, wo Kopf- oder Fußzeile sich ändern, keine `fetch`-Frist unter
+  einem Tag in Seiten, keine Bilder per `fetch` mit `revalidate` in den
+  Datenspeicher legen (stattdessen `cache: "no-store"` und Cache-Control).
 - Fällt die Datenbank aus, gehen Probetermin-Anfragen und
   Kontaktnachrichten per Mail an `TEAM_EMAIL` und die Kopie-Empfänger
   (`src/lib/notweg.ts`, Betreff beginnt mit „NOTWEG“). Diese Anfragen

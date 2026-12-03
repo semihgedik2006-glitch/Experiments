@@ -1,13 +1,22 @@
 /**
  * Alle öffentlichen Seiten einmal aufrufen.
  *
- * Nach dem morgendlichen revalidatePath gelten alle Seiten als veraltet.
+ * Nach dem montäglichen revalidatePath gelten alle Seiten als veraltet.
  * Ohne diesen Schritt würde jede erst beim nächsten Besuch neu erzeugt -
  * verteilt über den ganzen Tag, und jedes Mal müsste die Datenbank
  * aufwachen (sie schläft nach fünf Minuten Ruhe ein, jedes Aufwachen
  * kostet also mindestens fünf Minuten Rechenzeit). So entstehen alle
  * Seiten in einem Rutsch, solange die Datenbank ohnehin wach ist.
  */
+
+/**
+ * Montags (Köln). Jede volle Erneuerung schreibt rund 9.000 ISR-Einheiten
+ * bei Vercel - täglich wäre das mehr als das Monatskontingent.
+ */
+export function seitenErneuernHeute(jetzt: Date): boolean {
+  const tag = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Berlin", weekday: "short" }).format(jetzt);
+  return tag === "Mon";
+}
 
 export function adressenAusSitemap(xml: string, basis: string): string[] {
   const herkunft = new URL(basis).origin;

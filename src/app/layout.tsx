@@ -39,23 +39,20 @@ const archivo = localFont({
 });
 
 /**
- * Einmal am Tag frisch - und sofort, wenn sich etwas ändert.
+ * Einmal in der Woche frisch - und sofort, wenn sich etwas ändert.
  *
  * Die öffentlichen Seiten werden einmal erzeugt und dann als fertige
- * Fassung ausgeliefert. Eine Anfrage, Absage, Verschiebung oder Änderung
- * im Adminbereich frischt sie sofort auf (revalidatePath in lib/actions).
- * Was nur mit dem Datum veraltet - ein Termin, der gestern war -,
- * erneuert der morgendliche Lauf (api/cron/generate-slots): Er erklärt
- * alle Seiten für veraltet und ruft sie gleich danach einmal auf.
+ * Fassung ausgeliefert. Eine Änderung im Adminbereich frischt sie sofort
+ * auf (revalidatePath in lib/actions). Montags erklärt der Morgenlauf
+ * (api/cron/generate-slots) alle Seiten für veraltet und ruft sie gleich
+ * danach einmal auf.
  *
- * Hier standen bis zum 25.11.2026 fünf Minuten. Jede Seite hat sich
- * dadurch bis zu 288-mal am Tag neu erzeugt, und jedes Mal wurde die
- * Datenbank geweckt. Sie schläft erst nach fünf Minuten Ruhe wieder ein -
- * lief also rund um die Uhr, bis das Monatskontingent aufgebraucht war
- * und die Formulare ausfielen. Die Frist hier ist nur noch das Netz für
- * den Fall, dass der morgendliche Lauf ausfällt.
+ * Bis zum 25.11.2026 standen hier fünf Minuten (Neon lief rund um die Uhr),
+ * bis zum 3.12.2026 ein Tag. Jede volle Erneuerung schreibt rund 9.000
+ * ISR-Einheiten zu je 8 KB bei Vercel, das Monatskontingent im Gratis-Tarif
+ * sind 200.000. Täglich wäre das mehr als das ganze Kontingent.
  */
-export const revalidate = 86400;
+export const revalidate = 604800;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

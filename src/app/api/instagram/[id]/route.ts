@@ -36,7 +36,7 @@ export async function GET(
     return new Response("Bild gerade nicht erreichbar.", { status: 502 });
   }
 
-  const antwort = await fetch(adresse, { next: { revalidate: BILD_GUELTIG_SEKUNDEN } });
+  const antwort = await fetch(adresse, { cache: "no-store" });
   if (!antwort.ok) {
     return new Response("Bild gerade nicht erreichbar.", { status: 502 });
   }
