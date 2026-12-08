@@ -5,6 +5,7 @@ import type { Frage } from "@/lib/fragen";
 import type { Sprache } from "@/lib/sprache";
 import { pfad as sprachPfad } from "@/lib/i18n/pfade";
 import { lokal } from "@/lib/i18n/lokal";
+import { sameAsLinks } from "@/lib/profil-links";
 
 /**
  * Strukturierte Daten (JSON-LD).
@@ -126,7 +127,7 @@ export async function StudioJsonLd() {
       : {}),
     openingHoursSpecification: parseOpeningHours(studio.openingHours),
     parentOrganization: { "@id": ORGANISATION_ID },
-    sameAs: Object.values(siteConfig.social),
+    sameAs: sameAsLinks(siteConfig.social, studio.googlePlaceId),
     ...(legalConfig.vatId ? { vatID: legalConfig.vatId } : {}),
   }));
 
@@ -149,6 +150,7 @@ export function StandortJsonLd({
   sprache?: Sprache;
   studio: {
     introEn?: string | null;
+    googlePlaceId?: string | null;
     id: string;
     slug: string;
     name: string;
@@ -199,7 +201,7 @@ export function StandortJsonLd({
             : {}),
           openingHoursSpecification: parseOpeningHours(studio.openingHours),
           parentOrganization: { "@id": ORGANISATION_ID },
-          sameAs: Object.values(siteConfig.social),
+          sameAs: sameAsLinks(siteConfig.social, studio.googlePlaceId),
           ...(legalConfig.vatId ? { vatID: legalConfig.vatId } : {}),
         },
         {
@@ -267,7 +269,7 @@ export async function OrganisationJsonLd() {
         areaServed: { "@type": "City", name: "Köln" },
         email: siteConfig.contact.email,
         telephone: siteConfig.contact.phone,
-        sameAs: Object.values(siteConfig.social),
+        sameAs: sameAsLinks(siteConfig.social),
         ...(studios.length > 0
           ? { subOrganization: studios.map((s) => ({ "@id": `${siteConfig.url}/studio/${s.slug}#studio` })) }
           : {}),
