@@ -389,7 +389,7 @@ function Probe() {
           You get your offer in writing
         </text>
         <text x={180} y={176} textAnchor="middle" className="pr-unter zp-auf" style={ab(2.2)}>
-          No decision on the spot – take your time.
+          If it suits you, you start right away.
         </text>
       </svg>
     );
@@ -411,7 +411,7 @@ function Probe() {
         Dein Angebot bekommst du schriftlich
       </text>
       <text x={180} y={176} textAnchor="middle" className="pr-unter zp-auf" style={ab(2.2)}>
-        Keine Entscheidung vor Ort – du überlegst in Ruhe.
+        Passt es, startest du direkt mit deinem Plan.
       </text>
     </svg>
   );
@@ -422,7 +422,7 @@ export function PreisProblem() {
     return (
       <ProblemAbschnitt
         kicker="Try it first"
-        titel="Try it first, then decide in your own time."
+        titel="Try it first, then get started."
         punkte={[
           {
             label: "Free trial session",
@@ -430,7 +430,7 @@ export function PreisProblem() {
           },
           {
             label: "Your plan, your offer",
-            text: <>afterwards your trainer shows you which membership suits your goal – in writing to take home.</>,
+            text: <>afterwards your trainer shows you which membership suits your goal – in writing, with all the figures.</>,
           },
         ]}
         knopf={{ href: "/probetermin", text: "Try it for free" }}
@@ -446,7 +446,7 @@ export function PreisProblem() {
   return (
     <ProblemAbschnitt
       kicker="Erst probieren"
-      titel="Erst ausprobieren, dann in Ruhe entscheiden."
+      titel="Erst ausprobieren, dann loslegen."
       punkte={[
         {
           label: "Kostenloses Probetraining",
@@ -454,7 +454,7 @@ export function PreisProblem() {
         },
         {
           label: "Dein Plan, dein Angebot",
-          text: <>danach zeigt dir dein Trainer, welche Mitgliedschaft zu deinem Ziel passt – schriftlich zum Mitnehmen.</>,
+          text: <>danach zeigt dir dein Trainer, welche Mitgliedschaft zu deinem Ziel passt – schriftlich, mit allen Zahlen.</>,
         },
       ]}
       knopf={{ href: "/probetermin", text: "Kostenlos ausprobieren" }}

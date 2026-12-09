@@ -53,6 +53,24 @@ export const ABLAUF_EINHEIT: Schritt[] = [
   },
 ];
 
+export const ABLAUF_ERSTER_TERMIN: Schritt[] = [
+  {
+    step: "Kennenlernen & Gespräch",
+    text: "Wir sprechen über deine Ziele, deine Wünsche und mögliche Einschränkungen - damit das Training sicher zu dir passt.",
+    duration: "17 Min",
+    foto: { src: "/bilder/studio/team-begruessung.jpg", alt: "Zwei Körperformen-Trainer begrüßen einen Kunden im EMS-Anzug im Studio." },
+  },
+  ABLAUF_EINHEIT[1],
+  ABLAUF_EINHEIT[2],
+  ABLAUF_EINHEIT[3],
+  {
+    step: "Feedback & Ausblick",
+    text: "Lockeres Ausklingen, dann sprechen wir darüber, wie es sich angefühlt hat, beantworten deine Fragen und schauen, wie es für dich weitergeht.",
+    duration: "15 Min",
+    foto: { src: "/bilder/studio/high-five-trainer.jpg", alt: "Ein Trainer und ein Kunde im EMS-Anzug geben sich nach dem Training ein High Five." },
+  },
+];
+
 /**
  * Fälle, in denen grundsätzlich nicht trainiert wird.
  *
@@ -106,6 +124,24 @@ export const ABLAUF_EINHEIT_EN: Schritt[] = [
   },
 ];
 
+export const ABLAUF_ERSTER_TERMIN_EN: Schritt[] = [
+  {
+    step: "Getting to know you",
+    text: "We talk about your goals, your wishes and any limitations - so the training suits you safely.",
+    duration: "17 min",
+    foto: { src: "/bilder/studio/team-begruessung.jpg", alt: "Two Körperformen trainers welcome a client in an EMS suit at the studio." },
+  },
+  ABLAUF_EINHEIT_EN[1],
+  ABLAUF_EINHEIT_EN[2],
+  ABLAUF_EINHEIT_EN[3],
+  {
+    step: "Feedback & next steps",
+    text: "A relaxed finish, then we talk about how it felt, answer your questions and look at what comes next for you.",
+    duration: "15 min",
+    foto: { src: "/bilder/studio/high-five-trainer.jpg", alt: "A trainer and a client in an EMS suit high-five after the session." },
+  },
+];
+
 export const GEGENANZEIGEN_EN: string[] = [
   "Pacemakers or other electronic implants",
   "Pregnancy",
@@ -117,6 +153,10 @@ export const GEGENANZEIGEN_EN: string[] = [
 
 export function ablaufEinheit(sprache: Sprache): Schritt[] {
   return sprache === "en" ? ABLAUF_EINHEIT_EN : ABLAUF_EINHEIT;
+}
+
+export function ablaufErsterTermin(sprache: Sprache): Schritt[] {
+  return sprache === "en" ? ABLAUF_ERSTER_TERMIN_EN : ABLAUF_ERSTER_TERMIN;
 }
 
 export function gegenanzeigen(sprache: Sprache): string[] {

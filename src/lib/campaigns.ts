@@ -119,7 +119,7 @@ export const campaigns: Record<string, Campaign> = {
     bullets: [
       "Eine Einheit pro Woche, 20 Minuten Training",
       "Trainingsplan und auf Wunsch Ernährungsberatung",
-      "Kostenloses Probetraining, danach entscheidest du in Ruhe",
+      "Kostenloses Probetraining - passt es, startest du direkt",
     ],
     formTitle: "Kostenlos ausprobieren",
     metaTitle: "Abnehmen mit EMS-Training - kostenloses Probetraining",
@@ -173,7 +173,7 @@ export const campaigns: Record<string, Campaign> = {
     headline: "Ein Vorsatz, der",
     highlight: "in deinen Kalender passt",
     subline:
-      "Ein Termin pro Woche, 20 Minuten Training, ein Trainer an deiner Seite. Starte mit einem kostenlosen Probetraining - danach entscheidest du in Ruhe.",
+      "Ein Termin pro Woche, 20 Minuten Training, ein Trainer an deiner Seite. Starte mit einem kostenlosen Probetraining.",
     bullets: [
       "Ein fester Termin pro Woche statt eines Plans, der im Februar endet",
       "Bei jeder Einheit ein Trainer, der die Intensität mit dir einstellt",
