@@ -61,7 +61,7 @@ export const trustPoints = [
   {
     icon: "file" as const,
     title: "Angebot schriftlich",
-    text: "Preise bekommst du schwarz auf weiß mit nach Hause - ohne Entscheidungsdruck an Ort und Stelle.",
+    text: "Alle Preise schwarz auf weiß, ohne versteckte Kosten - passt es, kannst du direkt starten.",
   },
   {
     icon: "lock" as const,
@@ -87,7 +87,7 @@ export const trustPointsEn: typeof trustPoints = [
   {
     icon: "file",
     title: "Offer in writing",
-    text: "You take the prices home in black and white - no pressure to decide on the spot.",
+    text: "All prices in black and white, no hidden costs - if it suits you, you can start right away.",
   },
   {
     icon: "lock",

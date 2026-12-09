@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/sprach-link";
 import { CalendarCheck, Droplets, ShieldCheck } from "lucide-react";
-import { ablaufEinheit, gegenanzeigen } from "@/lib/ablauf";
+import { ablaufErsterTermin, gegenanzeigen } from "@/lib/ablauf";
 import type { Sprache } from "@/lib/sprache";
 import { seitenMetadaten } from "@/lib/i18n/metadaten";
 import { Container } from "@/components/ui/container";
@@ -19,12 +19,12 @@ export function ersterBesuchMetadaten(sprache: Sprache): Metadata {
       ? {
           title: "Your first visit",
           description:
-            "How your free EMS trial session at Körperformen works: welcome, suit, 20 minutes of training with a trainer, then your plan. About 40 minutes.",
+            "How your free EMS trial session at Körperformen works: conversation, suit, 20 minutes of training with a trainer, then feedback and your plan. About 60 minutes.",
         }
       : {
           title: "Dein erster Besuch",
           description:
-            "So läuft dein kostenloses EMS-Probetraining bei Körperformen ab: Begrüßung, Anzug, 20 Minuten Training mit Trainer, danach dein Plan. Rund 40 Minuten.",
+            "So läuft dein kostenloses EMS-Probetraining bei Körperformen ab: Gespräch, Anzug, 20 Minuten Training mit Trainer, danach Feedback und dein Plan. Rund 60 Minuten.",
         },
   );
 }
@@ -91,8 +91,8 @@ export function ErsterBesuchSeite({ sprache }: { sprache: Sprache }) {
         }
         intro={
           en
-            ? "About 40 minutes, from the welcome to your plan. Your trainer is by your side the whole time."
-            : "Rund 40 Minuten, von der Begrüßung bis zum Plan. Dein Trainer ist die ganze Zeit an deiner Seite."
+            ? "About 60 minutes, from the welcome to your plan. Your trainer is by your side the whole time."
+            : "Rund 60 Minuten, von der Begrüßung bis zum Plan. Dein Trainer ist die ganze Zeit an deiner Seite."
         }
       >
         <div className="mt-8 flex flex-wrap gap-3">
@@ -121,7 +121,7 @@ export function ErsterBesuchSeite({ sprache }: { sprache: Sprache }) {
         </Container>
       </section>
 
-      <AblaufGeschichte schritte={ablaufEinheit(sprache)} />
+      <AblaufGeschichte schritte={ablaufErsterTermin(sprache)} />
 
       <section className="border-t border-border bg-surface py-14 sm:py-16">
         <Container className="max-w-3xl">

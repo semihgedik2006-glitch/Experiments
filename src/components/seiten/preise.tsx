@@ -275,11 +275,11 @@ export async function PreiseSeite({ sprache }: { sprache: Sprache }) {
               lesbar, ohne ihn zu lesen - und was dahinter steckt, steht
               eine Ebene tiefer für die, die es wissen wollen. */}
           <Reveal delay={0.1} className="mt-12 card p-8">
-            <p className="text-sm font-semibold">{en ? "You get the offer in writing" : "Das Angebot bekommst du schriftlich"}</p>
+            <p className="text-sm font-semibold">{en ? "Your offer, clear and in writing" : "Dein Angebot, klar und schriftlich"}</p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-3">
               {(en
-                ? ["All figures on paper", "No hidden extra costs", "No decision on the spot"]
-                : ["Alle Zahlen auf Papier", "Keine versteckten Zusatzkosten", "Keine Entscheidung vor Ort"]
+                ? ["All figures on paper", "No hidden extra costs", "Start right away if it suits you"]
+                : ["Alle Zahlen auf Papier", "Keine versteckten Zusatzkosten", "Direkt starten, wenn es passt"]
               ).map((zusage) => (
                 <li key={zusage} className="flex items-start gap-2.5 text-sm">
                   <Check size={16} className="mt-0.5 shrink-0 text-accent" />
@@ -295,21 +295,18 @@ export async function PreiseSeite({ sprache }: { sprache: Sprache }) {
               {en ? (
                 <>
                   <p>
-                    At the end of your trial session you take your offer home in writing &ndash; with
-                    all the figures, no small print and no items that were not discussed beforehand.
+                    At the end of your trial session you get your offer in writing &ndash; with all the
+                    figures, no small print and no items that were not discussed beforehand.
                   </p>
-                  <p>Nothing is decided on the spot. You take the offer with you and think it over in peace.</p>
+                  <p>If everything suits you, you can start with your plan right away.</p>
                 </>
               ) : (
                 <>
                   <p>
-                    Am Ende des Probetermins bekommst du dein Angebot schriftlich mit &ndash; mit allen
+                    Am Ende des Probetermins bekommst du dein Angebot schriftlich &ndash; mit allen
                     Zahlen, ohne Kleingedrucktes und ohne Posten, über die vorher nicht gesprochen wurde.
                   </p>
-                  <p>
-                    Entschieden wird nicht an Ort und Stelle. Du nimmst das Angebot mit und überlegst in
-                    Ruhe.
-                  </p>
+                  <p>Passt alles, kannst du direkt mit deinem Plan starten.</p>
                 </>
               )}
             </MehrDazu>

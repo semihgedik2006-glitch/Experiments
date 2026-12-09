@@ -1,5 +1,5 @@
 import { MehrDazu } from "@/components/ui/mehr-dazu";
-import { ablaufEinheit, gegenanzeigen } from "@/lib/ablauf";
+import { ablaufErsterTermin, gegenanzeigen } from "@/lib/ablauf";
 import type { Sprache } from "@/lib/sprache";
 
 /**
@@ -18,7 +18,7 @@ export function TerminHinweise({ sprache = "de" }: { sprache?: Sprache }) {
     <div className="mt-8 space-y-2">
       <MehrDazu titel={en ? "What happens at your first appointment" : "Was beim ersten Termin passiert"}>
         <ol className="space-y-2">
-          {ablaufEinheit(sprache).map((schritt) => (
+          {ablaufErsterTermin(sprache).map((schritt) => (
             <li key={schritt.step}>
               <span className="font-semibold text-foreground">{schritt.step}</span>
               <span className="text-muted"> · {schritt.duration}</span>

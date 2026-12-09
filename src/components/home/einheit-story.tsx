@@ -13,7 +13,7 @@ import {
 } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { ABLAUF_EINHEIT, ablaufEinheit } from "@/lib/ablauf";
+import { ABLAUF_ERSTER_TERMIN, ablaufErsterTermin } from "@/lib/ablauf";
 import { useSprache } from "@/lib/i18n/use-sprache";
 
 /**
@@ -36,9 +36,9 @@ import { useSprache } from "@/lib/i18n/use-sprache";
 
 const weich = [0.16, 1, 0.3, 1] as const;
 
-const dauer = ABLAUF_EINHEIT.map((s) => parseInt(s.duration) || 0);
+const dauer = ABLAUF_ERSTER_TERMIN.map((s) => parseInt(s.duration) || 0);
 const gesamt = dauer.reduce((a, b) => a + b, 0);
-/** Minute, mit der jede Station beginnt: 0, 5, 10, 13, 33 - und am Ende 38. */
+/** Minute, mit der jede Station beginnt: 0, 17, 22, 25, 45 - und am Ende 60. */
 const grenzen = dauer.reduce<number[]>((acc, d) => [...acc, acc[acc.length - 1] + d], [0]);
 
 export function EinheitStory() {
@@ -49,9 +49,9 @@ export function EinheitStory() {
 function Geschichte() {
   const sprache = useSprache();
   const en = sprache === "en";
-  const ABLAUF = ablaufEinheit(sprache);
+  const ABLAUF = ablaufErsterTermin(sprache);
   const ref = useRef<HTMLDivElement>(null);
-  const n = ABLAUF_EINHEIT.length;
+  const n = ABLAUF_ERSTER_TERMIN.length;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   // Jede Station bekommt gleich viel Scrollweg - sonst müsste man durch
@@ -103,7 +103,7 @@ function Geschichte() {
           <div className="lg:max-w-[50%]">
             <p className="text-sm font-semibold text-accent">{en ? "Your appointment, minute by minute" : "Dein Termin, Minute für Minute"}</p>
             <h2 className="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight sm:text-5xl">
-              {en ? "Your first appointment: about 40 minutes. 20 of them training." : "Dein erster Termin: rund 40 Minuten. 20 davon Training."}
+              {en ? "Your first appointment: about 60 minutes. 20 of them training." : "Dein erster Termin: rund 60 Minuten. 20 davon Training."}
             </h2>
 
             <div className="mt-8 grid gap-6 sm:mt-10">
@@ -181,10 +181,10 @@ function Liste() {
       <Container>
         <p className="text-sm font-semibold text-accent">{en ? "Your appointment, minute by minute" : "Dein Termin, Minute für Minute"}</p>
         <h2 className="mt-3 max-w-2xl text-balance text-3xl font-bold tracking-tight sm:text-5xl">
-          {en ? "Your first appointment: about 40 minutes. 20 of them training." : "Dein erster Termin: rund 40 Minuten. 20 davon Training."}
+          {en ? "Your first appointment: about 60 minutes. 20 of them training." : "Dein erster Termin: rund 60 Minuten. 20 davon Training."}
         </h2>
         <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {ablaufEinheit(sprache).map((s, i) => (
+          {ablaufErsterTermin(sprache).map((s, i) => (
             <li key={s.step}>
               <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                 {en ? `Minute ${grenzen[i]}` : `${grenzen[i]}. Minute`} · {s.duration}

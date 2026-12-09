@@ -20,8 +20,7 @@ import { useSprache } from "@/lib/i18n/use-sprache";
  * Der erste Besuch als Geschichte, die beim Scrollen weiterläuft.
  *
  * Links (auf dem Handy oben angeheftet) läuft eine Uhr mit: Minute 0 bis
- * 38. Sie sagt nebenbei, was sonst ein Satz sagen müsste - dass der ganze
- * Besuch kürzer ist als eine Mittagspause.
+ * 60.
  *
  * Die Uhr läuft nicht gleichmäßig mit dem Scrollen, sondern springt je
  * Station um deren Dauer weiter: Bei den 20 Minuten Training dreht sie
@@ -62,7 +61,7 @@ export function AblaufGeschichte({ schritte }: { schritte: Schritt[] }) {
   const alle = [...schritte, en ? PLAN_EN : PLAN];
   const n = alle.length;
 
-  // Minuten bis zum Beginn jeder Station: 0, 5, 10, 13, 33, 38.
+  // Minuten bis zum Beginn jeder Station: 0, 17, 22, 25, 45, 60.
   const grenzen = schritte.reduce<number[]>((acc, s) => [...acc, acc[acc.length - 1] + (parseInt(s.duration) || 0)], [0]);
   const gesamt = grenzen[grenzen.length - 1];
 
